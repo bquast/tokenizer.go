@@ -25,4 +25,3 @@ jobs:
         with:
           name: tokenizer-wasm
           path: tokenizer.wasm
-          retention-days: 7a
