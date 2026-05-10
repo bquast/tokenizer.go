@@ -1,0 +1,28 @@
+name: build-tokenizer
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Build Tokenizer WASM
+        run: |
+          GOOS=js GOARCH=wasm go build -o tokenizer.wasm tokenizer.go
+
+      - name: Upload WASM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tokenizer-wasm
+          path: tokenizer.wasm
+          retention-days: 7a
